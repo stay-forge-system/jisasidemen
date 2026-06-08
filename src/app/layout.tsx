@@ -1,21 +1,24 @@
-// app/layout.tsx
-import type { Metadata } from "next";
-import { firaSans, nunito } from "@/lib/fonts";
-import "./globals.css";
+import type { Metadata } from 'next'
+import './globals.css'
+import NextAuthSessionProvider from '@/lib/session-provider'
 
 export const metadata: Metadata = {
-  title: "My App",
-  description: "My Next.js App",
-};
+  title: 'JISA Sidemen',
+  description: 'Breakfast Order System',
+}
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
   return (
-    <html lang="id" className={`${firaSans.variable} ${nunito.variable}`}>
-      <body>{children}</body>
+    <html lang="id">
+      <body>
+        <NextAuthSessionProvider>
+          {children}
+        </NextAuthSessionProvider>
+      </body>
     </html>
-  );
+  )
 }

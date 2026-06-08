@@ -1,19 +1,15 @@
-import { supabase } from "@/lib/supabase/client"
-
 import { CreateBreakfastOrderPayload } from "@/types"
 
 export async function createBreakfastOrder(
   payload: CreateBreakfastOrderPayload
 ) {
-  const { data, error } = await supabase
-    .from("breakfast_orders")
-    .insert(payload)
-    .select()
-    .single()
+  const res = await fetch("/api/breakfast-order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
 
-  if (error) {
-    throw error
-  }
+  if (!res.ok) throw new Error("Gagal membuat order")
 
-  return data
+  return res.json()
 }

@@ -6,6 +6,13 @@
   --font-nunito: var(--font-nunito);
 }
 
+/* SAFELIST - force generate dynamic classes */
+@layer utilities {
+  .sl-border-red { border-color: rgb(248 113 113); }
+  .sl-text-red   { color: rgb(248 113 113); }
+  .sl-shadow-red { box-shadow: 0 0 0 3px rgba(248,113,113,0.15); }
+}
+
 /* COLOR VARIABLES */
 :root {
   --color-primary: #004030;

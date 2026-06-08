@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model BreakfastOrder {
+  id         String   @id
+  guest_name String
+  room       String
+  room_id    String?
+  pax        Int
+  created_at DateTime @default(now())
+  Room       Room?    @relation(fields: [room_id], references: [id])
+}
+
+model Menu {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  price       Int
+  image_url   String
+  category    String
+  tags        String[]
+  is_free     Boolean  @default(false)
+  is_active   Boolean  @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+}
+
+model User {
+  id               String          @id @default(cuid())
+  name             String
+  email            String          @unique
+  password         String
+  role             String          @default("staff")
+  is_active        Boolean         @default(true)
+  created_at       DateTime        @default(now())
+  updated_at       DateTime        @updatedAt
+  login_activities LoginActivity[]
+}
+
+model LoginActivity {
+  id         String   @id @default(cuid())
+  user_id    String?
+  user       User?    @relation(fields: [user_id], references: [id])
+  email      String
+  status     String
+  ip_address String?
+  device     String?
+  browser    String?
+  created_at DateTime @default(now())
+}
+
+model Room {
+  id               String           @id @default(cuid())
+  room_number      String           @unique
+  guest_name       String?
+  check_in         DateTime?
+  check_out        DateTime?
+  status           String           @default("available")
+  created_at       DateTime         @default(now())
+  updated_at       DateTime         @updatedAt
+  breakfast_orders BreakfastOrder[]
+}
+
+model HotelSetting {
+  id            String   @id @default(cuid())
+  checkout_time String   @default("14:00")
+  auto_reset    Boolean  @default(true)
+  updated_at    DateTime @updatedAt
+}
