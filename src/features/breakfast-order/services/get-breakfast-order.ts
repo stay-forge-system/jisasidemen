@@ -1,17 +1,11 @@
-import { supabase } from "@/lib/supabase/client"
+// Ubah import ke Prisma Client Anda
+import { prisma } from "@/lib/prisma/client"; 
 
-export async function getBreakfastOrder(
-  id: string
-) {
-  const { data, error } = await supabase
-    .from("breakfast_orders")
-    .select("*")
-    .eq("id", id)
-    .single()
-
-  if (error) {
-    throw error
-  }
-
-  return data
+export async function getBreakfastOrder(id: string) {
+  // Ganti query Supabase lama Anda dengan query Prisma
+  const order = await prisma.breakfastOrder.findUnique({
+    where: { id: id },
+  });
+  
+  return order;
 }
