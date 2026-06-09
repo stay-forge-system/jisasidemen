@@ -21,10 +21,10 @@ const menus = [
     id: "american",
     title: "American",
     items: [
-      "Slice Fruits",
-      "Plain omelette or fried eggs (with grill tomatoes and sausages)",
+      "Fresh Sliced Fruits",
+      "Plain omelette or fried eggs (with grilled tomatoes and sausages)",
       "Slice toast",
-      "Juice — papaya / watermelon / ask",
+      "Fresh Juice",
       "Black coffee / Tea",
     ],
   },
@@ -32,9 +32,9 @@ const menus = [
     id: "continental",
     title: "Continental",
     items: [
-      "Slice Fruits",
+      "Fresh Sliced Fruits",
       "French cheese toasted",
-      "Juice — papaya / watermelon / ask",
+      "Fresh Juice",
       "Black coffee / Tea",
     ],
   },
@@ -42,9 +42,9 @@ const menus = [
     id: "indonesia",
     title: "Indonesia",
     items: [
-      "Slice Fruits",
+      "Fresh Sliced Fruits",
       "Fried Rice / Fried noodles (with single fried egg)",
-      "Juice — papaya / watermelon / ask",
+      "Fresh Juice",
       "Black coffee / Tea",
     ],
   },
@@ -179,9 +179,9 @@ export default function MenuPage() {
 
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
             {[
-              { label: "Slice Fruits", sub: "· daily fresh" },
-              { label: "Juice", sub: "· papaya / watermelon / ask" },
-              { label: "Beverage", sub: "· black coffee / tea" },
+              { label: "Fresh Sliced Fruits", sub: "· Daily Fresh" },
+              { label: "Fresh Juice", sub: "· Papaya, Watermelon, or Ask Our Team for Today’s Selection" },
+              { label: "Beverage", sub: "· Black Coffee / Tea" },
             ].map((s) => (
               <span
                 key={s.label}
